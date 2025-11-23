@@ -1,0 +1,46 @@
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4caf50, #1e1e2f);
+  color: white;
+  text-align: center;
+}
+
+.hero h1 span {
+  color: yellow;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px yellow; }
+  to { text-shadow: 0 0 15px yellow; }
+}
+
+.typing {
+  font-size: 1.5rem;
+  animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.resume-btn {
+  padding: 10px 20px;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  margin-top: 20px;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.resume-btn:hover {
+  background: yellow;
+  color: black;
+}
+

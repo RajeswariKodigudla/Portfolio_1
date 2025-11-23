@@ -1,0 +1,41 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  background: #1e1e2f;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 22px;
+  color: yellow;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s ease-in-out;
+}
+
+.nav-links a:hover {
+  color: #4caf50;
+  transform: scale(1.1);
+}
+
+/* MOBILE SCREEN */
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 15px;
+    font-size: 14px;
+  }
+}

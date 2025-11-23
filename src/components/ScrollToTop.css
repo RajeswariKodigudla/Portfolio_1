@@ -1,0 +1,31 @@
+.scroll-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #0077b6;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: 0.3s ease-in-out;
+}
+
+.scroll-btn:hover {
+  background: yellow;
+  color: black;
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .scroll-btn {
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 14px;
+    font-size: 1.2rem;
+  }
+}
