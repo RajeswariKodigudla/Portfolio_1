@@ -10,7 +10,7 @@ function Projects() {
         <div className="project-card">
           <h3>Portfolio Website</h3>
           <p>React-based personal portfolio with animations.</p>
-          <a href="https://github.com/yourusername/portfolio" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/RajeswariKodigudla/Portfolio.git" target="_blank" rel="noopener noreferrer">
             🔗 View Project
           </a>
         </div>
