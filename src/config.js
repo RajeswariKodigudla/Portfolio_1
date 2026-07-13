@@ -5,8 +5,9 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/rajeswari-kodigudla-2351a9345",
   github: "https://github.com/RajeswariKodigudla",
   githubUsername: "RajeswariKodigudla",
-  photo: "/profile.png",
-  resume: "/Rajeswari_Resume.pdf",
+
+  photo: process.env.PUBLIC_URL + "/profile.png",
+  resume: process.env.PUBLIC_URL + "/Rajeswari_Resume.pdf",
 };
 
 export const FEATURED_REPOS = [
@@ -16,7 +17,7 @@ export const FEATURED_REPOS = [
     description: "Personal portfolio website built with React and modern UI design.",
     html_url: "https://github.com/RajeswariKodigudla/Portfolio",
     demo_url: null,
-    image: "/projects/portfolio.png",
+    image: process.env.PUBLIC_URL + "/projects/portfolio.png",
     language: "JavaScript",
     stargazers_count: 0,
     forks_count: 0,
@@ -27,7 +28,7 @@ export const FEATURED_REPOS = [
     description: "Task manager with local storage and full CRUD functionality in React.",
     html_url: "https://github.com/RajeswariKodigudla/To_Do_List",
     demo_url: null,
-    image: "/projects/todo-list.png",
+    image: process.env.PUBLIC_URL + "/projects/todo-list.png",
     language: "JavaScript",
     stargazers_count: 0,
     forks_count: 0,
@@ -38,7 +39,7 @@ export const FEATURED_REPOS = [
     description: "A clean calculator application built with HTML, CSS and JavaScript.",
     html_url: "https://github.com/RajeswariKodigudla/Calculator-App",
     demo_url: "https://rajeswarikodigudla.github.io/Calculator-App/",
-    image: "/projects/calculator.png",
+    image: process.env.PUBLIC_URL + "/projects/calculator.png",
     language: "HTML",
     stargazers_count: 0,
     forks_count: 0,
@@ -49,7 +50,7 @@ export const FEATURED_REPOS = [
     description: "Weather application showing real-time temperature and conditions by city.",
     html_url: "https://github.com/RajeswariKodigudla/Weather-App",
     demo_url: null,
-    image: "/projects/weather-app.png",
+    image: process.env.PUBLIC_URL + "/projects/weather-app.png",
     language: "JavaScript",
     stargazers_count: 0,
     forks_count: 0,

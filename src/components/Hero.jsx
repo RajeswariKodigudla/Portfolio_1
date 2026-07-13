@@ -16,6 +16,7 @@ function Hero() {
         >
           <FaLinkedin />
         </a>
+
         <a
           href={PROFILE.github}
           target="_blank"
@@ -24,6 +25,7 @@ function Hero() {
         >
           <FaGithub />
         </a>
+
         <a href={`mailto:${PROFILE.email}`} aria-label="Email">
           <FaEnvelope />
         </a>
@@ -32,13 +34,16 @@ function Hero() {
       <div className="hero__layout section-container">
         <div className="hero__text">
           <p className="hero__greeting">Hello I'm</p>
+
           <h1 className="hero__name">{PROFILE.name}</h1>
+
           <p className="hero__title">{PROFILE.title}</p>
 
           <div className="hero__actions">
             <a href={PROFILE.resume} download className="btn btn-outline">
               <HiDownload /> Download CV
             </a>
+
             <a href="#contact" className="btn btn-filled">
               Let's Talk <HiArrowRight />
             </a>
@@ -47,7 +52,7 @@ function Hero() {
 
         <div className="hero__image-wrapper">
           <img
-            src="/hero-image.png"
+            src={process.env.PUBLIC_URL + "/hero-image.png"}
             alt="Full Stack Developer at work"
             className="hero__image"
           />
