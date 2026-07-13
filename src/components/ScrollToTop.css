@@ -20,7 +20,6 @@
   transform: scale(1.1);
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
   .scroll-btn {
     bottom: 20px;

@@ -1,23 +1,23 @@
 import React from "react";
-import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
-import BackToTop from "./components/BackToTop";
 import Footer from "./components/Footer";
-
+import BottomNav from "./components/BottomNav";
+import "./App.css";
 
 function App() {
   return (
-    <div>
-      <Navbar />
+    <div className="app">
       <Hero />
       <About />
+      <Skills />
       <Projects />
       <Contact />
       <Footer />
-      <BackToTop />
+      <BottomNav />
     </div>
   );
 }

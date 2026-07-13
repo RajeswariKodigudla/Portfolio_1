@@ -1,32 +1,40 @@
-import React, { useEffect } from "react";
+import React from "react";
+import { FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { PROFILE } from "../config";
 import "./Footer.css";
 
-const Footer = () => {
-  useEffect(() => {
-    const btn = document.querySelector(".back-btn");
-
-    const handleScroll = () => {
-      if (window.scrollY > 300) {
-        btn.style.display = "block";
-      } else {
-        btn.style.display = "none";
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const backToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+function Footer() {
+  const year = new Date().getFullYear();
 
   return (
     <footer className="footer">
-      <p>© Rajeswari 2025 All Rights Reserved</p>
-      <button className="back-btn" onClick={backToTop}>↑</button>
+      <nav className="footer__links" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">My Skills</a>
+        <a href="#projects">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div className="footer__socials">
+        <a
+          href={PROFILE.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+        >
+          <FaLinkedin />
+        </a>
+        <a href={`mailto:${PROFILE.email}`} aria-label="Send email">
+          <FaEnvelope />
+        </a>
+      </div>
+
+      <p className="footer__copy">
+        Copyright &copy; {year} {PROFILE.name}. All right reserved.
+      </p>
     </footer>
   );
-};
+}
 
 export default Footer;

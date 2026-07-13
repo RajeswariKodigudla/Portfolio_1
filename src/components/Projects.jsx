@@ -1,44 +1,71 @@
 import React from "react";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { useGitHub } from "../hooks/useGitHub";
 import "./Projects.css";
 
+function formatName(name) {
+  return name.replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 function Projects() {
+  const { repos, loading } = useGitHub();
+
   return (
-    <section id="projects" className="projects-section">
-      <h2>My Projects</h2>
-      <div className="projects-grid">
-
-        <div className="project-card">
-          <h3>Portfolio Website</h3>
-          <p>React-based personal portfolio with animations.</p>
-          <a href="https://github.com/RajeswariKodigudla/Portfolio.git" target="_blank" rel="noopener noreferrer">
-            🔗 View Project
-          </a>
+    <section className="projects" id="projects">
+      <div className="section-container">
+        <div className="section-header">
+          <p>My Recent Work</p>
+          <h2>Project</h2>
         </div>
 
-        <div className="project-card">
-          <h3>To Do List</h3>
-          <p>Built task manager with local storage and CRUD functionalities in React.</p>
-          <a href="https://github.com/RajeswariKodigudla/To_Do_List.git" target="_blank" rel="noopener noreferrer">
-            🔗 View Project
-          </a>
-        </div>
+        {loading ? (
+          <div className="projects__grid">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n} className="project-card project-card--skeleton" />
+            ))}
+          </div>
+        ) : (
+          <div className="projects__grid">
+            {repos.map((repo) => (
+              <article key={repo.id || repo.name} className="project-card">
+                <div className="project-card__image-wrap">
+                  <img
+                    src={repo.image}
+                    alt={formatName(repo.name)}
+                    className="project-card__image"
+                    loading="lazy"
+                  />
+                </div>
 
-        <div className="project-card">
-          <h3>Personal Finance Tracker</h3>
-          <p>Track income, expenses & monthly progress.</p>
-          <a href="https://github.com/RajeswariKodigudla/personal-finance-tracker.git" target="_blank" rel="noopener noreferrer">
-            🔗 View Project
-          </a>
-        </div>
-
-        <div className="project-card">
-          <h3>Json Tree Visualizer</h3>
-          <p>Created JSON visualizer converting raw data into interactive tree structure.</p>
-          <a href="https://github.com/RajeswariKodigudla/json-tree-visualizer.git" target="_blank" rel="noopener noreferrer">
-            🔗 View Project
-          </a>
-        </div>
-
+                <div className="project-card__footer">
+                  <h3 className="project-card__title">{formatName(repo.name)}</h3>
+                  <div className="project-card__links">
+                    <a
+                      href={repo.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-card__link"
+                      aria-label={`${formatName(repo.name)} on GitHub`}
+                    >
+                      <FaGithub />
+                    </a>
+                    {repo.demo_url && (
+                      <a
+                        href={repo.demo_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-card__link"
+                        aria-label={`${formatName(repo.name)} live demo`}
+                      >
+                        <FaExternalLinkAlt />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

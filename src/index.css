@@ -1,20 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-dark: #1f1f38;
+  --bg-card: #2c2c54;
+  --bg-card-light: #35356a;
+  --accent: #4db5ff;
+  --accent-hover: #3aa0ea;
+  --footer-bg: #4db8ff;
+  --text-white: #ffffff;
+  --text-light: #d0d0e8;
+  --text-muted: #a0a0c0;
+  --text-dim: #7878a0;
+  --border: rgba(77, 181, 255, 0.22);
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 50px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-bottom: 100px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Dot-grid background — same as reference portfolio */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-dark);
+  background-image: radial-gradient(
+    rgba(77, 181, 255, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  padding: 80px 24px;
+  background: transparent;
+}
+
+.section-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-header p {
+  font-size: 1rem;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: var(--radius-pill);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--text-white);
+}
+
+.btn-outline:hover {
+  background: rgba(77, 181, 255, 0.12);
+}
+
+.btn-filled {
+  background: var(--accent);
+  color: var(--bg-dark);
+}
+
+.btn-filled:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
 @media (max-width: 768px) {
-  .hero-section h1 {
-    font-size: 2rem;
-  }
-
-  .about-section p,
-  .projects-section p {
-    font-size: 0.95rem;
-  }
-
-  .projects-grid {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .navbar {
-    gap: 15px;
-    padding: 10px;
+  section {
+    padding: 60px 20px;
   }
 }

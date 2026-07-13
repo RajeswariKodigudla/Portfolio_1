@@ -1,41 +1,101 @@
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  background: #1e1e2f;
-  padding: 15px 40px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 16px 0;
+  transition: var(--transition);
+}
+
+.navbar--scrolled {
+  background: rgba(8, 8, 13, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.navbar__inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  z-index: 1000;
 }
 
-.logo {
-  font-size: 22px;
-  color: yellow;
-  font-weight: bold;
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-}
-
-.nav-links a {
-  color: #fff;
+.navbar__logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
   text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s ease-in-out;
+  letter-spacing: -0.02em;
 }
 
-.nav-links a:hover {
-  color: #4caf50;
-  transform: scale(1.1);
+.navbar__logo-bracket {
+  color: var(--accent-violet);
 }
 
-/* MOBILE SCREEN */
+.navbar__links {
+  display: flex;
+  gap: 8px;
+}
+
+.navbar__links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+}
+
+.navbar__links a:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.navbar__toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
 @media (max-width: 768px) {
-  .nav-links {
-    gap: 15px;
-    font-size: 14px;
+  .navbar__toggle {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar__links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    max-width: 300px;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: rgba(8, 8, 13, 0.97);
+    backdrop-filter: blur(24px);
+    border-left: 1px solid var(--border);
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 24px;
+  }
+
+  .navbar__links--open {
+    right: 0;
+  }
+
+  .navbar__links a {
+    font-size: 1.1rem;
+    width: 100%;
+    text-align: center;
+    padding: 14px;
   }
 }
