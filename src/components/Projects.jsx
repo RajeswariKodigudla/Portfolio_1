@@ -1,15 +1,9 @@
 import React from "react";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import { useGitHub } from "../hooks/useGitHub";
+import { FaGithub } from "react-icons/fa";
+import { FEATURED_REPOS } from "../config";
 import "./Projects.css";
 
-function formatName(name) {
-  return name.replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
 function Projects() {
-  const { repos, loading } = useGitHub();
-
   return (
     <section className="projects" id="projects">
       <div className="section-container">
@@ -18,62 +12,43 @@ function Projects() {
           <h2>Projects</h2>
         </div>
 
-        {loading ? (
-          <div className="projects__grid">
-            {[1, 2, 3, 4].map((item) => (
-              <div
-                key={item}
-                className="project-card project-card--skeleton"
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="projects__grid">
-            {repos.map((repo) => (
-              <article
-                key={repo.id || repo.name}
-                className="project-card"
-              >
-                <div className="project-card__image-wrap">
-                  <img
-                    src={repo.image}
-                    alt={formatName(repo.name)}
-                    className="project-card__image"
-                    loading="lazy"
-                  />
-                </div>
-
-                <div className="project-card__footer">
-                  <h3 className="project-card__title">
-                    {formatName(repo.name)}
-                  </h3>
-
-                  <div className="project-card__links">
-                    <a
-                      href={repo.html_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-card__link"
+        <div className="projects__grid">
+          {FEATURED_REPOS.map((project) => (
+            <article className="project-card" key={project.id}>
+              <div className="project-card__content">
+                <h3 className="project-card__title">{project.name}</h3>
+                <p className="project-card__description">
+                  {project.description}
+                </p>
+                <div
+                  className="project-card__technologies"
+                  aria-label="Technologies"
+                >
+                  {project.technologies.map((technology) => (
+                    <span
+                      className="project-card__technology"
+                      key={technology}
                     >
-                      <FaGithub />
-                    </a>
-
-                    {repo.demo_url && (
-                      <a
-                        href={repo.demo_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-card__link"
-                      >
-                        <FaExternalLinkAlt />
-                      </a>
-                    )}
-                  </div>
+                      {technology}
+                    </span>
+                  ))}
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
+              </div>
+
+              <div className="project-card__footer">
+                <a
+                  href={project.html_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-card__link"
+                  aria-label={`${project.name} GitHub repository`}
+                >
+                  <FaGithub />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

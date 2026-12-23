@@ -6,10 +6,12 @@ import {
   SiHtml5,
   SiCss,
   SiReact,
-  SiBootstrap,
+  SiTailwindcss,
+  SiNodedotjs,
   SiDjango,
   SiFastapi,
   SiMysql,
+  SiSqlite,
   SiGit,
   SiGithub,
   SiPostman,
@@ -17,42 +19,57 @@ import {
   SiPandas,
   SiNumpy,
   SiScikitlearn,
+  SiRender,
 } from "react-icons/si";
-
-import { BsCodeSlash } from "react-icons/bs";
+import { BsCodeSlash, BsCloud } from "react-icons/bs";
 import "./Skills.css";
 
-const frontendSkills = [
-  { name: "HTML5", icon: <SiHtml5 /> },
-{ name: "CSS3", icon: <SiCss /> },
-  { name: "JavaScript", icon: <SiJavascript /> },
+const programmingSkills = [
+  { name: "Python", icon: <SiPython /> },
+  { name: "JavaScript (ES6)", icon: <SiJavascript /> },
   { name: "TypeScript", icon: <SiTypescript /> },
-  { name: "React JS", icon: <SiReact /> },
-  { name: "Bootstrap", icon: <SiBootstrap /> },
 ];
 
-const backendSkills = [
-  { name: "Python", icon: <SiPython /> },
+const webSkills = [
+  { name: "HTML5", icon: <SiHtml5 /> },
+  { name: "CSS3", icon: <SiCss /> },
+  { name: "React.js", icon: <SiReact /> },
+  { name: "Tailwind CSS", icon: <SiTailwindcss /> },
+  { name: "Node.js", icon: <SiNodedotjs /> },
   { name: "Django", icon: <SiDjango /> },
   { name: "FastAPI", icon: <SiFastapi /> },
-  { name: "REST APIs", icon: <BsCodeSlash /> },
-  { name: "SQL", icon: <SiMysql /> },
 ];
 
-const mlSkills = [
+const coreSkills = [
+  { name: "SQL", icon: <SiMysql /> },
+  { name: "SQLite", icon: <SiSqlite /> },
+  { name: "REST APIs & HTTP", icon: <BsCloud /> },
+  { name: "Client-server architecture", icon: <BsCloud /> },
+  { name: "OOP fundamentals", icon: <BsCodeSlash /> },
+  { name: "Data structures & algorithms", icon: <BsCodeSlash /> },
+  { name: "Asynchronous programming", icon: <BsCodeSlash /> },
+  { name: "Debugging", icon: <BsCodeSlash /> },
+];
+
+const dataSkills = [
   { name: "Machine Learning", icon: <BsCodeSlash /> },
+  { name: "NLP & TF-IDF", icon: <BsCodeSlash /> },
   { name: "Scikit-learn", icon: <SiScikitlearn /> },
   { name: "Pandas", icon: <SiPandas /> },
   { name: "NumPy", icon: <SiNumpy /> },
-  { name: "NLP", icon: <BsCodeSlash /> },
-  { name: "Jupyter Notebook", icon: <SiJupyter /> },
 ];
 
 const toolSkills = [
   { name: "Git", icon: <SiGit /> },
   { name: "GitHub", icon: <SiGithub /> },
-  { name: "VS Code", icon: <BsCodeSlash /> },
+  { name: "Visual Studio Code", icon: <BsCodeSlash /> },
+  { name: "Jupyter Notebook", icon: <SiJupyter /> },
   { name: "Postman", icon: <SiPostman /> },
+  { name: "Render", icon: <SiRender /> },
+  { name: "ChatGPT", icon: <BsCodeSlash /> },
+  { name: "GitHub Copilot", icon: <BsCodeSlash /> },
+  { name: "Cursor", icon: <BsCodeSlash /> },
+  { name: "Claude Code", icon: <BsCodeSlash /> },
 ];
 
 function SkillCard({ title, skills }) {
@@ -82,9 +99,10 @@ function Skills() {
         </div>
 
         <div className="skills__grid">
-          <SkillCard title="Frontend Development" skills={frontendSkills} />
-          <SkillCard title="Backend Development" skills={backendSkills} />
-          <SkillCard title="Machine Learning" skills={mlSkills} />
+          <SkillCard title="Programming Languages" skills={programmingSkills} />
+          <SkillCard title="Web & Backend" skills={webSkills} />
+          <SkillCard title="Databases & Core Concepts" skills={coreSkills} />
+          <SkillCard title="Data & Machine Learning" skills={dataSkills} />
           <SkillCard title="Tools & Platforms" skills={toolSkills} />
         </div>
       </div>

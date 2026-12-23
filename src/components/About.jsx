@@ -1,5 +1,5 @@
 import React from "react";
-import { HiBadgeCheck, HiFolderOpen, HiAcademicCap } from "react-icons/hi";
+import { HiBadgeCheck, HiCloud, HiAcademicCap } from "react-icons/hi";
 import { PROFILE } from "../config";
 import "./About.css";
 
@@ -25,53 +25,33 @@ function About() {
           <div className="about__info">
             <div className="about__cards">
               <div className="about__card">
-                <HiBadgeCheck className="about__card-icon" />
+                <HiAcademicCap className="about__card-icon" />
                 <span className="about__card-value">
-                  Python Full Stack Developer
+                  B.Tech in Computer Science
                 </span>
               </div>
 
               <div className="about__card">
-                <HiFolderOpen className="about__card-icon" />
-                <span className="about__card-value">5+ Projects</span>
+                <HiBadgeCheck className="about__card-icon" />
+                <span className="about__card-value">Full-Stack Python</span>
               </div>
 
               <div className="about__card">
-                <HiAcademicCap className="about__card-icon" />
-                <span className="about__card-value">3 Internships</span>
+                <HiCloud className="about__card-icon" />
+                <span className="about__card-value">Deployed on Render</span>
               </div>
             </div>
 
             <p className="about__bio">
-              Hi, I'm <strong>{PROFILE.name}</strong>, a passionate and
-              enthusiastic <strong>{PROFILE.title}</strong> with a Bachelor's
-              degree in Computer Science and Engineering. I have a strong
-              foundation in Python, React, Django, JavaScript, SQL, HTML, and
-              CSS, and I enjoy building responsive, scalable, and user-friendly
-              web applications.
-            </p>
-
-            <p className="about__bio">
-              I have completed hands-on projects including a Personal Portfolio,
-              Weather Application, Calculator App, To-Do List, and a Machine
-              Learning-based Fake News Detection System. These projects enhanced
-              my knowledge of front-end development, back-end development, REST
-              APIs, databases, debugging, and problem-solving.
-            </p>
-
-            <p className="about__bio">
-              I have successfully completed internships in <strong>Python Programming</strong>,
-              <strong> Full Stack Development</strong>, and <strong>Data Science</strong>,
-              where I gained practical experience in software development,
-              coding standards, teamwork, and real-world project implementation.
-            </p>
-
-            <p className="about__bio">
-              As a motivated fresher, I am eager to start my career as a
-              Software Engineer and contribute to innovative projects while
-              continuously learning new technologies. My goal is to build
-              reliable, high-quality applications that create value for users
-              and organizations.
+              I'm <strong>{PROFILE.name}</strong>, a Computer Science graduate
+              trained in Full-Stack Python Development. I build responsive web
+              applications with Python, Django, JavaScript, React, and SQL.
+              My projects include an employee management system with
+              authentication and role-based access, a machine-learning model
+              for fake news detection, and a weather app using live APIs. After
+              internships in Data Science and Python Programming, I'm seeking
+              an entry-level Full-Stack Developer role where I can contribute
+              and continue growing.
             </p>
           </div>
         </div>
